@@ -1,0 +1,121 @@
+---
+// Layout B — "Steam-landningssida": konverteringsfokus, delad hero, funktionskort, bento-galleri, upprepad CTA.
+import { photo, steam, scenes, notes, noteHref, pillars } from '../data/site';
+const [big, ...rest] = scenes;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" />
+  <title>Layout B · Landing page — Just Us</title>
+</head>
+<body>
+<a class="skip" href="#features">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">JUST&nbsp;US</a>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="#gallery">Screenshots</a><a href="#journal">Dev journal</a></nav>
+  <a class="btn" href={steam}>Wishlist on Steam</a>
+</div></header>
+
+<main>
+  <section class="hero wrap">
+    <div class="copy">
+      <p class="tag">Co-op survival · 1–2 players</p>
+      <h1>Survive the flood.<br /><span>Together.</span></h1>
+      <p class="lede">The sea took the world you knew. On a remote Swedish island, build a life with the one person you have left.</p>
+      <div class="actions">
+        <a class="btn big" href={steam}>Wishlist on Steam ↗</a>
+        <a class="ghost" href="#gallery">See screenshots</a>
+      </div>
+      <ul class="facts">
+        <li><b>Setting</b>Flooded Sweden</li>
+        <li><b>Mode</b>Solo or co-op</li>
+        <li><b>Studio</b>eelDev</li>
+      </ul>
+    </div>
+    <figure class="frame">
+      <img src={photo(3)} alt={scenes[0].alt} width="1920" height="1080" fetchpriority="high" />
+      <figcaption>In-game capture</figcaption>
+    </figure>
+  </section>
+
+  <section id="features" class="wrap features">
+    <h2>What you’ll do on the island</h2>
+    <div class="fgrid">
+      {pillars.map((p) => <article><img src={photo(p.img)} alt="" loading="lazy" width="1920" height="1080" /><h3>{p.title}</h3><p>{p.text}</p></article>)}
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery"><div class="wrap">
+    <h2>Screenshots</h2>
+    <div class="bento">
+      <a class="b0" href={photo(big.n)}><img src={photo(big.n)} alt={big.alt} loading="lazy" width="1920" height="1080" /><span>{big.name}</span></a>
+      {rest.map((s, i) => <a class={`b${i + 1}`} href={photo(s.n)}><img src={photo(s.n)} alt={s.alt} loading="lazy" width="1920" height="1080" /><span>{s.name}</span></a>)}
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div><h2>Help us reach the island.</h2><p>Wishlisting on Steam is the best way to follow Just Us and get notified at launch.</p></div>
+    <a class="btn big" href={steam}>Wishlist on Steam ↗</a>
+  </div></section>
+
+  <section id="journal" class="wrap journal">
+    <h2>Dev journal</h2>
+    <ol>
+      {notes.map((n) => <li><a href={noteHref(n.slug)}><time datetime={n.iso}>{n.date}</time><span><strong>{n.title}</strong>{n.desc}</span></a></li>)}
+    </ol>
+  </section>
+</main>
+<footer><div class="wrap"><span>© eelDev</span><a href="https://eeldev.com/">eeldev.com ↗</a><a href={steam}>Steam ↗</a></div></footer>
+</body>
+</html>
+
+<style is:global>
+  :root { color-scheme:dark; --bg:#0f1512; --panel:#16201b; --ink:#f2efe6; --muted:#aab6ad; --accent:#f0b35a; --line:#2a3832;
+    --display:"Oswald", "Arial Narrow", sans-serif; }
+  * { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 Inter, system-ui, sans-serif }
+  a { color:inherit; text-decoration:none } img { display:block; width:100%; height:auto } h1,h2,h3,p,figure,ol,ul { margin:0; padding:0 }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+  .skip { position:absolute; top:-80px; left:1rem; background:var(--accent); color:#111; padding:8px 12px; z-index:20 } .skip:focus { top:1rem }
+  .wrap { width:min(1200px, 100% - 40px); margin-inline:auto }
+  .top { position:sticky; top:0; z-index:10; background:#0f1512e6; backdrop-filter:blur(8px); border-bottom:1px solid var(--line) }
+  .top .wrap { display:flex; align-items:center; gap:28px; height:66px }
+  .brand { font:700 26px/1 var(--display); letter-spacing:.04em }
+  .top nav { display:flex; gap:24px; margin-left:auto; font-size:15px; color:var(--muted) } .top nav a:hover { color:var(--ink) }
+  .btn { background:var(--accent); color:#1b1408; font-weight:600; padding:10px 18px; border-radius:8px; white-space:nowrap }
+  .btn:hover { background:#ffc777 } .btn.big { padding:16px 26px; font-size:17px }
+  .ghost { padding:16px 10px; text-decoration:underline; text-underline-offset:4px; color:var(--muted) } .ghost:hover { color:var(--ink) }
+  .hero { display:grid; grid-template-columns:1fr 1.25fr; gap:56px; align-items:center; padding-block:64px 80px }
+  .tag { display:inline-block; font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); background:#f0b35a1a; padding:6px 12px; border-radius:99px }
+  h1 { font:700 clamp(46px,5.6vw,84px)/1 var(--display); text-transform:uppercase; margin:20px 0 } h1 span { color:var(--accent) }
+  .lede { color:var(--muted); font-size:18px; max-width:44ch }
+  .actions { display:flex; gap:16px; align-items:center; margin:30px 0 36px; flex-wrap:wrap }
+  .facts { list-style:none; display:flex; gap:32px; border-top:1px solid var(--line); padding-top:20px }
+  .facts b { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:600 }
+  .frame { border-radius:14px; overflow:hidden; box-shadow:0 30px 80px #0009; position:relative }
+  .frame img { aspect-ratio:16/10; object-fit:cover }
+  .frame figcaption { position:absolute; right:12px; bottom:12px; font-size:12px; background:#000a; padding:4px 10px; border-radius:99px }
+  h2 { font:700 clamp(32px,3.6vw,52px)/1.05 var(--display); text-transform:uppercase; margin-bottom:32px }
+  .features { padding-block:40px 90px }
+  .fgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px }
+  .fgrid article { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden }
+  .fgrid img { aspect-ratio:4/3; object-fit:cover } .fgrid h3 { font:600 22px/1.2 var(--display); text-transform:uppercase; padding:18px 18px 6px } .fgrid p { color:var(--muted); padding:0 18px 22px; font-size:15px }
+  .gallery { background:var(--panel); padding-block:80px }
+  .bento { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:190px; gap:14px }
+  .bento a { position:relative; border-radius:10px; overflow:hidden } .bento img { height:100%; object-fit:cover; transition:scale .4s }
+  .bento a:hover img { scale:1.04 }
+  .bento span { position:absolute; left:12px; bottom:10px; font-size:14px; font-weight:600; text-shadow:0 1px 6px #000 }
+  .b0 { grid-column:span 2; grid-row:span 2 } .b3, .b4, .b5 { grid-column:span 2 }
+  .band { padding-block:70px; background:linear-gradient(120deg,#3a2a12,#1a231d) }
+  .band .wrap { display:flex; justify-content:space-between; align-items:center; gap:30px; flex-wrap:wrap } .band h2 { margin-bottom:8px } .band p { color:#d9d2c2 }
+  .journal { padding-block:90px } .journal ol { list-style:none }
+  .journal a { display:grid; grid-template-columns:140px 1fr; gap:20px; padding:20px 0; border-top:1px solid var(--line) }
+  .journal a:hover strong { color:var(--accent) } .journal time { color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums }
+  .journal strong { display:block; font-size:19px } .journal span { color:var(--muted) }
+  footer { border-top:1px solid var(--line); padding-block:26px; color:var(--muted); font-size:14px } footer .wrap { display:flex; gap:24px } footer span { margin-right:auto }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:32px } .frame { order:-1 } .fgrid { grid-template-columns:1fr 1fr } .top nav { display:none } .top .btn { margin-left:auto } }
+  @media (max-width:560px) { .fgrid { grid-template-columns:1fr } .bento { grid-template-columns:1fr 1fr; grid-auto-rows:130px } .b3 { grid-column:auto } .journal a { grid-template-columns:1fr; gap:4px } .facts { gap:18px } }
+</style>
