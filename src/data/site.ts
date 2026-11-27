@@ -1,5 +1,4 @@
-// Shared content for the layout experiments (layout-a/b/c).
-// The live index.astro still keeps its own copy, so nothing on main changes.
+// Shared site content.
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const photo = (n: number) => `${base}/images/scene-${n}.jpg`;
 export const steam = 'https://store.steampowered.com/app/612660/Just_Us/';

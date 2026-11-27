@@ -1,0 +1,49 @@
+---
+import '@fontsource/oswald/latin-700.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '../styles/site.css';
+import { base, steam, photo } from '../data/site';
+
+interface Props { title: string; description: string; image?: string; home?: boolean }
+const { title, description, image = photo(3), home = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const root = `${base}/`;
+const nav = [['Features', 'features'], ['Screenshots', 'gallery'], ['Dev journal', 'journal']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f1512" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+  <link rel="sitemap" href={`${base}/sitemap.xml`} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Just Us" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href={home ? '#top' : root}>JUST&nbsp;US</a>
+  <nav aria-label="Main">{nav.map(([label, id]) => <a href={home ? `#${id}` : `${root}#${id}`}>{label}</a>)}</nav>
+  <a class="btn" href={steam}>Wishlist on Steam</a>
+</div></header>
+<main id="main"><slot /></main>
+<footer><div class="wrap">
+  <span>Just Us · a game by <a href="https://eeldev.com/">eelDev ↗</a></span>
+  <a href={steam}>Steam ↗</a>
+  <a href={home ? '#top' : root}>{home ? 'Back to top ↑' : 'Home'}</a>
+</div></footer>
+</body>
+</html>
