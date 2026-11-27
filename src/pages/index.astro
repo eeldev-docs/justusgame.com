@@ -1,0 +1,90 @@
+---
+import '../styles/site.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const photo = (n: number) => `${base}/images/scene-${n}.jpg`;
+const steam = 'https://store.steampowered.com/app/612660/Just_Us/';
+const scenes = [
+  { n: 3, name: 'The crossing', alt: 'A sailboat approaching the forested island at sunset' },
+  { n: 1, name: 'Gone fishing', alt: 'Fishing off the coast of the island' },
+  { n: 4, name: 'The forest trail', alt: 'A survivor with a backpack on a green forest trail' },
+  { n: 2, name: 'After dark', alt: 'An orange car on a dark forest road' },
+  { n: 5, name: 'Into the mist', alt: 'Mist hanging between conifers and boulders' },
+  { n: 6, name: 'Upstream', alt: 'Sunlight falling on a stream in a conifer forest' },
+];
+const notes = [
+  ['08 SEP 2017', 'Food Decay System', 'How the temperature of your supplies affects what’s still safe to eat.', 'food-decay-system'],
+  ['03 SEP 2017', 'Building Placement Poll', 'Two ways to place a building, and a question for the community.', 'building-placement-poll'],
+  ['25 JUL 2017', 'Dev thoughts – Zombies?', 'A developer’s thoughts on what should be waiting out there on the island.', 'zombies'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width"/>
+  <meta name="theme-color" content="#111a17"/>
+  <title>Just Us — Co-op survival on a Swedish island</title>
+  <meta name="description" content="Explore a flooded Sweden in Just Us, a co-op survival game by eelDev. Fish, gather supplies and build a home together."/>
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/>
+  <meta property="og:image" content={new URL(photo(3), Astro.site).href}/>
+</head>
+<body id="top">
+<a class="skip" href="#game">Skip to game details</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#top" aria-label="Just Us home"><span class="compass" aria-hidden="true">✦</span> JUST US</a>
+  <nav aria-label="Main navigation"><a href="#game">The game</a><a href="#gallery">Gallery</a><a href="#journal">Dev journal</a></nav>
+  <a class="store" href={steam}>Steam page <span>↗</span></a>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <img class="vista" src={photo(3)} alt={scenes[0].alt} fetchpriority="high"/>
+  <div class="wrap hero-inner"><div class="hero-copy">
+    <p class="kicker"><i></i> Co-op survival adventure</p>
+    <h1 id="title">JUST US</h1>
+    <p class="intro">The sea took the world you knew. On a remote Swedish island, build a life with the one person you have left.</p>
+    <div class="actions"><a class="primary" href={steam}>Wishlist on Steam <b>↗</b></a><a class="secondary" href="#gallery">View screenshots <b>↓</b></a></div>
+  </div>
+  <div class="hero-foot"><span><em>✦</em> Sweden &nbsp;/&nbsp; After the flood</span><a href="#game">Explore the island &nbsp; ↓</a></div>
+  </div>
+</section>
+<section id="game" class="wrap story">
+  <div><p class="kicker"><i></i> The game</p><h2>A home at the<br/><span>edge of the world.</span></h2>
+  <p>When the waters rose, your neighbours left to search for survivors. You and your partner stayed. The old roads end at the water now, and the next storm is already gathering.</p>
+  <p>Head out alone or with a friend. Cast a line for dinner, gather timber for shelter and grow enough food to see another winter.</p></div>
+  <figure><img src={photo(1)} alt={scenes[1].alt} loading="lazy"/><figcaption>Fishing on the island <span>In-game capture</span></figcaption></figure>
+</section>
+<section id="gallery" class="gallery"><div class="wrap">
+  <p class="kicker"><i></i> Gallery</p><h2>Island sightings.</h2>
+  <div class="grid">{scenes.map(scene => <a class="shot" href={photo(scene.n)} data-title={scene.name}><img src={photo(scene.n)} alt={scene.alt} loading="lazy"/><span>{scene.name}<b aria-hidden="true">⤢</b></span></a>)}</div>
+</div></section>
+<section id="journal" class="wrap journal"><p class="kicker"><i></i> Dev journal</p><h2>Developer notes.</h2>
+  <div class="notes">{notes.map(([date,title,desc,slug]) => <a href={`${base}/index.php/${slug}/`}><small>{date}</small><div><h3>{title}</h3><p>{desc}</p></div><b>↗</b></a>)}</div>
+  <a class="alpha" href={base + "/index.php/registration/"}>Public alpha registration ↗</a>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top">JUST US</a><span>A game by <a href="https://eeldev.com/">eelDev ↗</a></span><a href="#top">Back to top ↑</a></div></footer>
+<dialog aria-labelledby="caption"><div class="viewer"><form method="dialog"><button autofocus>Close ×</button></form><img alt=""/><div><button id="prev" aria-label="Previous screenshot">←</button><span id="caption" aria-live="polite"></span><button id="next" aria-label="Next screenshot">→</button></div></div></dialog>
+<script>
+  const shots = Array.from(document.querySelectorAll<HTMLAnchorElement>('.shot'));
+  const dialog = document.querySelector('dialog')!;
+  const image = dialog.querySelector('img')!;
+  let current = 0;
+  function show(index: number) {
+    current = (index + shots.length) % shots.length;
+    const shot = shots[current];
+    image.src = shot.href;
+    image.alt = shot.querySelector('img')!.alt;
+    document.querySelector('#caption')!.textContent = shot.dataset.title || '';
+  }
+  shots.forEach((shot,index) => shot.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); show(index); dialog.showModal();
+  }));
+  document.querySelector('#prev')!.addEventListener('click', () => show(current-1));
+  document.querySelector('#next')!.addEventListener('click', () => show(current+1));
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') show(current-1);
+    if (event.key === 'ArrowRight') show(current+1);
+  });
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+</script>
+</body></html>

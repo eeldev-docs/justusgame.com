@@ -1,0 +1,37 @@
+---
+import '../../styles/site.css';
+export function getStaticPaths() {
+  return [
+    ['food-decay-system', 'Food Decay System', 'September 8, 2017'],
+    ['building-placement-poll', 'Building Placement Poll', 'September 3, 2017'],
+    ['zombies', 'Dev thoughts – Zombies?', 'July 25, 2017'],
+    ['registration', 'Public alpha registration', ''],
+  ].map(([slug, title, date]) => ({ params: { slug }, props: { title, date } }));
+}
+const { title, date } = Astro.props;
+const { slug } = Astro.params;
+const home = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const food = [
+  ['58432c72ce4a5615b6de842c11b9857b.png', 'At normal storage temperature, food spoils slowly.'],
+  ['3bea665c3da15a41c0502803579d965b-300x181.png', 'Above its storage temperature, food spoils faster.'],
+  ['66124335d9022cbc13438fcc19cf5fc3.png', 'At around −10 °C, freezing stops decay.'],
+];
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{title} — Just Us</title></head>
+<body><header><div class="bar wrap"><a class="brand" href={home}>JUST US</a><a href={home+'#journal'}>← Dev journal</a></div></header>
+<main class="article wrap"><p class="kicker"><i></i>{date || 'Playtesting'}</p><h1>{title}</h1>
+{slug === 'food-decay-system' && <><p>In this work-in-progress system, each food has a temperature limit. Carrying supplies close to your body warms them up. A storage container keeps them at the surrounding air temperature, while a cellar gives you another place to keep food cool.</p>
+{food.map(([file, caption]) => <figure><img src={home+'images/'+file} alt={caption}/><figcaption>{caption}</figcaption></figure>)}
+<video controls preload="none" src={home+'images/f438ec228e6a615547445a1523bd1fd5.mp4'} aria-label="Food storage demonstration"></video></>}
+{slug === 'building-placement-poll' && <><p>In September 2017, eelDev asked players to compare two approaches to building. These clips show the difference.</p>
+<h2>Craft before placement</h2><p>Make the component first, then choose its position.</p><video controls preload="none" aria-label="Crafting before placement" src="https://i.gyazo.com/a131073c247938fa74e9f893225fe787.mp4"></video>
+<h2>Build on the fly</h2><p>Place a component directly while carrying the materials it requires.</p><video controls preload="none" aria-label="Building during placement" src="https://i.gyazo.com/417aa8d41cc3c24ac05c2be9bbc87732.mp4"></video></>}
+{slug === 'zombies' && <><p>In July 2017, eelDev asked the community whether they would enjoy a separate sandbox mode with zombies. The idea was to let players choose that challenge while keeping the main story focused on the island and its survivors.</p><a class="alpha" href="https://www.youtube.com/watch?v=eicqvZm8Bbg">Watch the archived video ↗</a></>}
+{slug === 'registration' && <><p>Sign up to receive a notification when the public alpha starts.</p><form method="post" action="https://justusgame.com/wp-admin/admin-ajax.php?action=tnp&na=s">
+<input type="hidden" name="nlang" value=""/><label>Name<input name="nn" autocomplete="given-name"/></label><label>Email<input name="ne" type="email" autocomplete="email" required/></label>
+<label><input type="checkbox" name="ny" required/> I have read the privacy policy below and agree to receive newsletters and updates about Just Us and Dry Eel Development products.</label><button>Register for the alpha</button></form>
+<h2>Privacy policy</h2><p>Your name and email address are stored for newsletters and notifications about Just Us and Dry Eel Development products. Mail from justusgame.com and eeldev.com will relate to these activities.</p></>}
+</main></body></html>
+<style>
+ .article{max-width:760px;padding-block:60px 100px}.article h1{font:clamp(44px,7vw,80px)/1.06 var(--display);margin:18px 0 24px}.article h2{font-size:32px}.article img{width:auto;max-width:100%}.article figure,.article video,.article form{margin-top:24px}.article video{width:100%}.article label{display:block;margin:16px 0}.article input:not([type=checkbox]):not([type=hidden]){display:block;width:100%;padding:10px;font:inherit}.article form button{background:var(--gold);color:var(--bg)}@media(max-width:720px){.bar{padding-block:14px}}
+</style>
